@@ -1,0 +1,37 @@
+# What to Read — CurvedMCFGeneric (Lean 4.37.1)
+
+This guide points readers directly to the verified results in `CurvedMCFGeneric` and clearly distinguishes **unconditionally proved self-contained theorems and concrete witnesses** from **parameterized proof-architecture theorems** (where Riemannian-manifold, Brakke-varifold, BV, or viscosity-PDE machinery not yet in Mathlib `v4.37.1` is passed as explicit typed hypotheses with zero custom `axiom` declarations).
+
+The comments above the compared theorems name all hypotheses. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
+
+## 1. Start Here: Axiom Checks & Concrete Non-Empty Witnesses
+- **`PrintAxioms.lean`** and **`PrintAxioms_All.lean`**: Print `#print axioms` for the 11 headline declarations (`PrintAxioms.lean`) and all `91` exported theorems, pillars, and witnesses across all 8 library modules (`PrintAxioms_All.lean`); every declaration depends strictly on Lean's standard foundational axioms (zero custom axioms; `witnessBrendleInput` uses no axioms).
+- **`CurvedMCFGeneric/Witnesses.lean` (`643` lines)**:
+  - `flatR3Geom` (`K₀ = 0`) and `posK0Geom` (`K₀ = 1/100, r₀ = 1`).
+  - `shrinkingSphereLevelSet` (`u(x, t) = 1 - 4 t - ‖x‖²`) and `shrinkingSphereFoliation`, unconditionally proving empty spatial interior (`witness_shrinkingSphere_empty_interior`), `M^+ = M^- = M` (`witness_shrinkingSphere_Mplus_eq_Mminus`), and `T_fat = T_disc = ⊤` (`witness_shrinkingSphere_Tfat_eq_Tdisc`).
+  - `shrinkingSphereWeakSetFlow : WeakSetFlowData flatR3Geom`, proving `sphere_sweep_avoidance` unconditionally via Euclidean triangle geometry and firing `lem28_empty_ball` and `lem28_finite_propagation` (`witness_shrinkingSphere_empty_ball_and_prop`).
+  - `saturatedCurvedFrame4D` (`2 - K₀ r²`) and `upperSaturatedCurvedFrame4D` (`2 + K₀ r²`) at `K₀ = 1/100`, firing `lem32_4d_pointwise_supersol`, `lem32_4d_cutoff_exp_tail`, and `lem32_paraboloid_div_neg` (`witness_4d_both_saturated_boundaries`).
+  - Consistency witnesses `witnessBrendleInput`, `witnessCHH22Input`, `witnessCCMS24bInput`, `witnessHW20Input` proving all four external-literature interfaces are inhabited.
+
+## 2. Shared Definitions, Unconditional Half-Space Topology & Typed External Interfaces
+- **`CurvedMCFGeneric/Defs.lean` (`586` lines)**: Single shared definitions file containing `BoundedGeomData`, `RadialCutoffData`, `wKernel`, `ThetaTilde`, `ThetaHat`, `paraboloidDiv`, `SurfaceFrame4D`, `wKernel4D`, `VDrift4D`, `boxStar4D`, `WeakSetFlowData`, `LevelSetFlowData` (with exact half-space `HalfSpace N := {p : N × ℝ // 0 ≤ p.2}` boundaries `Mplus`, `Mminus`, `ENNReal`-valued `T_fat`, `T_disc`, and 8 unconditional topological lemmas `Mplus_subset_M`, `Mminus_subset_M`, `isClosed_Mplus`, `isClosed_Mminus`, `isClosed_MplusSlice`, `isClosed_MminusSlice`, `frontier_KplusSlice_subset_MplusSlice`, `frontier_KminusSlice_subset_MminusSlice`), `NormalFoliationData`, `T_gen`, `genericSetHorizon`, `genericSetGlobal`, and the four typed external-literature structures (`BrendleGenusZeroInput`, `CHH22EntropyGapInput`, `CCMS24bDensityDropInput`, `HW20LocalizedAvoidanceInput`).
+
+## 3. Unconditionally Proved Self-Contained Core Pillars & Wired Assemblies
+- **`CurvedMCFGeneric/BarriersAndCutoff.lean` (`677` lines)**: Concrete quintic-Hermite `C²` radial cutoff `canonicalCutoff`, metric-space empty-ball barrier `lem28_empty_ball`, finite speed of propagation `lem28_finite_propagation`, and compact time-slabs `lem28_compact_slab` (reused minimally from companion formalization `CurvedMCFMult1`).
+- **`CurvedMCFGeneric/Sec3CyclicAnd4DKernel.lean` (`1,151` lines)**:
+  - **Lemma 3.1:** `lem31_young_pointwise`, `lem31_spacetime_L2_bound`, `lem31_eucl_first_var_bound`, `lem31_fatou_ae_finite`, `lem31_product_slicing_area`.
+  - **Lemma 3.2:** `lem32_paraboloid_div_neg`, `lem32_paraboloid_shift_limit`, `lem32_bv_L1_slicing_bound`, `lem32_open_slab_bv_limit`, `lem32_t0_L1_decay`, `lem32_initial_measure_sandwich` (outer-regular Borel measure identification), `lem32_4d_gradF_norm_sq`, `lem32_4d_quartic_cancel`, `lem32_4d_trace_hess_lower`, `lem32_4d_boxStar_exact`, `lem32_4d_pointwise_supersol` (`□*_{4D} W ≥ ‖H + V_{4D}‖² W ≥ 0`), `lem32_4d_gradPsi_norm_sq_le`, `lem32_4d_cutoff_young_absorption` (zero `H` leak), `lem32_4d_cutoff_exp_tail`, `lem32_4d_clearing_out_contra`, `lem32_enhanced_motion_empty_component`, and `lem32_supp_Bplus_eq_Mplus`.
+- **`CurvedMCFGeneric/Sec3PropTgenAndSpheres.lean` (`1,084` lines)**:
+  - Unconditional sub-theorems for Proposition 3.3 & Claim 3.4: `prop33_part_a_closed_endpoint`, `prop33_part_b_measure_equality`, `prop33_part_b_upgrade_every_time`, `prop33_step4_phase_dichotomy`, `prop33_step4_scale_overlap_sign`, `prop33_step4_weak_and_strict_nesting`, `prop33_step5_init_disjoint_V`, `prop33_step5_shift_avoid_nonfattening`, `claim34_part_a_bootstrap_ode`, `claim34_part_b_deriv_lower`, `claim34_part_b_common_domain_ordering`, `claim34_part_b_slab_homeomorph`, `prop33_step6_gb_leaf_bound_oval`, `prop33_step6_gb_leaf_bound_cap`, `prop33_step6_homological_torus_bound`, and `prop33_step6_genus_sup_eq_Tgen`.
+  - Wired parameterized assemblies: `prop33_step5_max_w_zero` (`HW20LocalizedAvoidanceInput`), `prop33_part_d_nongeneric_exists` (`CHH22EntropyGapInput`), `thm_1_1_spheres_Tgen_eq_top` (wiring `prop33_part_a_closed_endpoint` + `prop33_step5_shift_avoid_nonfattening` + `prop33_part_d_nongeneric_exists` + `BrendleGenusZeroInput`), `thm_1_1_spheres_uniqueness`, and `thm_1_1_spheres`.
+- **`CurvedMCFGeneric/Sec4DensityDropAndGeneric.lean` (`605` lines)**:
+  - Unconditional pillars: `lem41_part1_uniform_density_ceiling`, `lem41_step2_dyadic_annuli_tail`, `lem41_step2_outer_annulus_decay`, `second_countable_isolated_countable`.
+  - Wired parameterized assemblies: `lem41_part2_curved_density_drop` (`CCMS24bDensityDropInput`), `thm_1_2_part1_countable_bad_slices` (wiring `lem41_part2_curved_density_drop` + `second_countable_isolated_countable`), `thm_1_2_part2_dense_Ginf`, `thm_1_2_part2_open_GT` (`CHH22EntropyGapInput`), and `thm_1_2_generic` (wiring `thm_1_2_part1_countable_bad_slices` directly into `thm_1_2_part2_dense_Ginf` + `thm_1_2_part2_open_GT`).
+- **`CurvedMCFGeneric/Sec4FatDisc.lean` (`898` lines)**:
+  - Theorem 1.3(1): `thm13_part1_Mplus_sub_Minf` (IVT + clearing-out) and `thm13_part1_Minf_sub_Mplus` (empty-ball barrier + continuity of `u` proving `u = 0` on `M_∞` without assuming `M_∞ ⊆ M`).
+  - Theorem 1.3(2) engines: `thm13_part2_regular_empty_interior_iff`, `thm13_part2_nonfattening_and_Tfat_le_Tdisc`, `thm13_part2_fat_ball_persistence`, `thm13_part2_open_slab_bv_extinction_contra`, `thm13_part2_fattening_before_extinction`, `thm13_part2_frontier_opposite_sign_contra`.
+  - Wired Theorem 1.3(2) assembly: `thm_1_3_fat_disc` (wiring all six Theorem 1.3(2) engines together).
+- **`CurvedMCFGeneric/MainTheorems.lean` (`58` lines)** and **`CurvedMCFGeneric.lean` (`3` lines)**: Top-level index re-exporting all modules.
+
+## 4. Independent Kernel Checks
+In addition to Lean `4.37.1`'s kernel (`lake build CurvedMCFGeneric` + `PrintAxioms_All.lean`), all `91/91` exported theorems, pillars, and concrete witnesses were exported with `leanexport` and independently type-checked by both bundled Lean `v4.37.1` `nanoda_bin` and standalone `nanoda 0.4.32` with permitted axioms restricted strictly to Lean's three standard foundational axioms.
