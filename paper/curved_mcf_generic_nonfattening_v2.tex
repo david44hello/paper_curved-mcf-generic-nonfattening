@@ -121,8 +121,9 @@ Building on the curved multiplicity-one, compactness, local-scale, and tangent-f
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GNBQQ.BSWVH}{mathpreprints.org/GNBQQ.BSWVH} and \href{https://github.com/david44hello/paper_curved-mcf-generic-nonfattening/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-25, 11:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25627322}{doi:10.5281/zenodo.25627322} (latest \href{https://doi.org/10.5281/zenodo.25627321}{25627321}) \textperiodcentered{} \href{https://github.com/david44hello/paper_curved-mcf-generic-nonfattening/tree/v1}{GitHub v1}
+\item \textbf{2026-12-27, 09:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25680862}{doi:10.5281/zenodo.25680862} (latest \href{https://doi.org/10.5281/zenodo.25627321}{25627321}) \textperiodcentered{} \href{https://github.com/david44hello/paper_curved-mcf-generic-nonfattening/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available):\\\url{https://github.com/david44hello/paper_curved-mcf-generic-nonfattening/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \section{Introduction and Main Results}\label{sec:intro}
@@ -260,9 +261,10 @@ and pointwise everywhere on $\cM_{\reg, <t_0} \cap B_g(x_0, r_0)$:
 
 For a bounded almost-regular flow $\cM \subset N^3 \times I$ with area ceiling $\cA_0 := \sup_{t \in I} \cH^2_g(\cM_{\reg, t}) < \infty$ (and identically for any integral Brakke flow $\cB = (\mu_t)$ with $\sup_t \mu_t(N^3) \le \cA_0$), define for $(x_0, t_0) \in N^3 \times \bR$ and $\tau \in (0, r_0^2]$ with $t_0 - \tau \in I$:
 \[
-  \Thtil_{(x_0, t_0)}(\tau) := \int_{\cM_{\reg, t_0 - \tau}} \psi_{x_0}\, w_{(x_0, t_0)}(\cdot, t_0 - \tau)\, d\cH^2_g,
-  \qquad
-  \Thhat_{(x_0, t_0)}(\tau) := \Thtil_{(x_0, t_0)}(\tau) + C_\mon\,\cA_0\, r_0^{-2} e^{-r_0^2/(25\tau)},
+\begin{aligned}
+  \Thtil_{(x_0, t_0)}(\tau) &:= \int_{\cM_{\reg, t_0 - \tau}} \psi_{x_0}\, w_{(x_0, t_0)}(\cdot, t_0 - \tau)\, d\cH^2_g, \\
+  \Thhat_{(x_0, t_0)}(\tau) &:= \Thtil_{(x_0, t_0)}(\tau) + C_\mon\,\cA_0\, r_0^{-2} e^{-r_0^2/(25\tau)},
+\end{aligned}
 \]
 where $C_\mon := 25 C_\cut$, and set $\Thhat(\cM) := \sup\{\Thhat_{(x_0, t_0)}(\tau) : (x_0, t_0) \in N^3 \times \bR,\; 0 < \tau \le r_0^2,\; t_0 - \tau \in I\}$.
 
@@ -385,7 +387,7 @@ Choose a smooth cutoff $\varphi \in C_c^\infty(B; [0, 1])$ with $\varphi \equiv 
   \le \int_B \varphi^2\, d\mu^i_a + 2\int_a^b \int_B |\nabla^{g_i}\varphi|_{g_i}^2\, d\mu^i_t\, dt
   \le C(B', a, b) < \infty
 \]
-uniformly in all sufficiently large $i$ (since $g_i \to g_\infty$ smoothly on $\supp\varphi \Subset B$ and $\sup_i \sup_{t \in [a, b]} \mu^i_t(\supp\varphi) < \infty$).
+uniformly in all sufficiently large $i$ (since $g_i \to g_\infty$ smoothly on $\supp\varphi \Subset B$ and $\sup_i \sup_{t \in [a, b]} \allowbreak \mu^i_t(\supp\varphi) < \infty$).
 
 Because $\iota_\infty : \overline{B} \hookrightarrow \bR^N$ is a smooth embedding of a compact manifold-with-boundary and $\iota_i \to \iota_\infty$ in $C^\infty(\overline{B}; \bR^N)$, the compact sets $\iota_\infty(\overline{B_1})$ and $\iota_\infty(\overline{B} \setminus B')$ are disjoint in $\bR^N$; fix $\delta_0 \in (0, \frac{1}{2}\dist_\Eucl(\iota_\infty(\overline{B_1}), \iota_\infty(\overline{B} \setminus B')))$ small enough that the open neighborhood $W := \{z \in \bR^N : d_\Eucl(z, \iota_\infty(\overline{B_1})) < \delta_0\}$ satisfies $\iota_i^{-1}(\overline{W}) \Subset B'$ for all sufficiently large $i$, and shrink a smaller open tubular neighborhood $W' \Subset W$ of $\iota_\infty(\overline{B_0})$ so that $\iota_\infty^{-1}(\overline{W'}) \Subset B_1$ and the smooth nearest-point projection $\pi_\infty : \overline{W'} \to \iota_\infty(B_1)$ is well-defined and smooth with $\rho_\infty := \iota_\infty^{-1} \circ \pi_\infty : \overline{W'} \to B_1$ Lipschitz and $\rho_\infty \circ \iota_\infty = \mathrm{id}$ on $\iota_\infty^{-1}(\overline{W'}) \Supset B_0$. By $C^\infty$ convergence $\iota_i \to \iota_\infty$ on $\overline{B}$, the second fundamental forms $\mathrm{II}_{\iota_i}$ of the embedded submanifolds $\iota_i(B') \subset \bR^N$ obey a uniform bound $\sup_i \sup_{B'} |\mathrm{II}_{\iota_i}| \le \Lambda < \infty$.
 
@@ -436,8 +438,10 @@ forcing $\partial[V(\mu_t)] = 0$ in $B$ and hence in all of $W_0$. Finally, test
 \label{lem:cyclic-brakke}
 There exist unit-regular, $\bZ_2$-cyclic integral Brakke flows $\cB^+ = (\mu^+_t)_{t \ge 0}$ and $\cB^- = (\mu^-_t)_{t \ge 0}$ in $(N^3, g)$ starting from $\mu^\pm_0 = \cH^2_g \llcorner \Sigma$ such that $\supp(\cB^+) = \cM^+$ and $\supp(\cB^-) = \cM^-$ on $N^3 \times [0, \infty)$. Moreover, defining for any integral Brakke flow $\cB = (\mu_t)_{t \ge 0}$ with $\mu_0 = \cH^2_g \llcorner \Sigma$ the measure-based functionals
 \[
-  \Thtil^{\cB}_{(x_0, t_0)}(\tau) := \int_{N^3} \psi_{x_0}\, w_{(x_0, t_0)}(\cdot, t_0 - \tau)\, d\mu_{t_0 - \tau}, \qquad
-  \Thhat^{\cB}_{(x_0, t_0)}(\tau) := \Thtil^{\cB}_{(x_0, t_0)}(\tau) + C_\mon\,\cH^2_g(\Sigma)\, r_0^{-2} e^{-r_0^2/(25\tau)},
+\begin{aligned}
+  \Thtil^{\cB}_{(x_0, t_0)}(\tau) &:= \int_{N^3} \psi_{x_0}\, w_{(x_0, t_0)}(\cdot, t_0 - \tau)\, d\mu_{t_0 - \tau}, \\
+  \Thhat^{\cB}_{(x_0, t_0)}(\tau) &:= \Thtil^{\cB}_{(x_0, t_0)}(\tau) + C_\mon\,\cH^2_g(\Sigma)\, r_0^{-2} e^{-r_0^2/(25\tau)},
+\end{aligned}
 \]
 both $\cB^+$ and $\cB^-$ obey the curved monotonicity inequality~\eqref{eq:theta-mon} (for $\Thhat^{\cB^\pm}$) and the local area-ratio bound~\eqref{eq:area-ratio} (with $\mu^\pm_t$ in place of $\cH^2_g \llcorner \cM_{\reg, t}$) on every finite $[0, T)$.
 \end{lemma}
@@ -641,9 +645,10 @@ Suppose by contradiction that $T_{\gen} < \infty$ and yet every point $(x_0, T_{
 
 By Step~4 (applied symmetrically to $\cB^+$ and $\cB^-$, which agree on $[0, T_0)$ by Step~3), define the \emph{backward} singular and regular slices at $T_0$ purely from the common backward density of $\cB^+$ (without presupposing two-sided regularity of the level-set flow $\cM$ past $T_0$!):
 \[
-  \cS_{T_0}^{\mathrm{back}} := \big\{x \in \cM_{T_0} : \Theta_g(\cB^+, (x, T_0)) > 1\big\},
-  \qquad
-  \mathcal{R}_{T_0}^{\mathrm{back}} := \cM_{T_0} \setminus \cS_{T_0}^{\mathrm{back}} = \big\{x \in \cM_{T_0} : \Theta_g(\cB^+, (x, T_0)) = 1\big\}.
+\begin{aligned}
+  \cS_{T_0}^{\mathrm{back}} &:= \big\{x \in \cM_{T_0} : \Theta_g(\cB^+, (x, T_0)) > 1\big\}, \\
+  \mathcal{R}_{T_0}^{\mathrm{back}} &:= \cM_{T_0} \setminus \cS_{T_0}^{\mathrm{back}} = \big\{x \in \cM_{T_0} : \Theta_g(\cB^+, (x, T_0)) = 1\big\}.
+\end{aligned}
 \]
 By continuity-time upper semicontinuity of $\Theta_g(\cB^+, \cdot)$ and the density gap $\Theta_g(\cB^+, \cdot) \ge 1 + \varepsilon_{\mathrm{reg}}$ on $\cS_{T_0}^{\mathrm{back}}$ (Lemma~\ref{lem:brakke-compact}), $\cS_{T_0}^{\mathrm{back}}$ is compact and $\mathcal{R}_{T_0}^{\mathrm{back}}$ is relatively open in $\cM_{T_0}$. Moreover, at every $y \in \mathcal{R}_{T_0}^{\mathrm{back}}$ we have $\Theta_g(\cB^+, (y, T_0)) = \Theta_g(\cB^-, (y, T_0)) = 1$ (since $\cB^+ = \cB^-$ on $[0, T_0)$), so by unit-regularity of $\cB^+$ and $\cB^-$ separately (Lemma~\ref{lem:brakke-compact}(b)), each of $\cM^+ = \supp(\cB^+)$ and $\cM^- = \supp(\cB^-)$ is a smooth multiplicity-one mean curvature flow on a two-sided spacetime neighborhood of $(y, T_0)$ agreeing on $[0, T_0]$; in particular, their common time-$T_0$ slice $\mathcal{R}_{T_0}^{\mathrm{back}}$ is a smooth embedded $2$-manifold in $N^3$. By Step~4, $\cS_{T_0}^{\mathrm{back}} = \cS_{T_0}^+ \sqcup \cS_{T_0}^-$ decomposes into two disjoint compact subsets where $\cK^+$ (resp.\ $\cK^-$) satisfies the mean-convex neighborhood property~\eqref{eq:mcn-H}--\eqref{eq:mcn-nest} (disjointness follows because $\cK^+ \cup \cK^- = N^3 \times [0, \infty)$ precludes both $\cK^+$ and $\cK^-$ from shrinking strictly inward at the same point). Choose disjoint open neighborhoods $V^+ \Subset U^+$ of $\cS_{T_0}^+$ and $V^- \Subset U^-$ of $\cS_{T_0}^-$ contained in the respective mean-convex neighborhood balls of Step~4, such that $\partial V^\pm \cap \cM_{T_0} \subset \mathcal{R}_{T_0}^{\mathrm{back}}$ meets the smooth surface $\mathcal{R}_{T_0}^{\mathrm{back}}$ transversely, and choose a compact smooth subsurface-with-boundary $K'_{\reg} \subset \mathcal{R}_{T_0}^{\mathrm{back}}$ containing $\cM_{T_0} \setminus (V^+ \cup V^-)$ in its interior such that $\partial K'_{\reg} \subset V^+ \cup V^-$ and $\dist_g(\partial V^+ \cup \partial V^-,\, \partial K'_{\reg}) \ge 2\rho_0 > 0$. By shrinking $\eta_0 \in (0, \frac{1}{4}\rho_0)$ and adjusting $V^\pm$ inside the normal collar $N_{2\eta_0}(K'_{\reg}) \cong K'_{\reg} \times (-2\eta_0, 2\eta_0)$ (using the normal exponential map $(y, z) \mapsto \exp_y^g(z\nu_{\cK^+}(y))$), we choose the lateral boundaries $\partial V^\pm$ inside $N_{2\eta_0}(K'_{\reg})$ to be \emph{exact normal products}:
 \[
@@ -867,9 +872,11 @@ Choose a smooth initial function $u_0 \in C^\infty(N^3)$ that is constant outsid
 \end{equation}
 with $\cM^\pm(\Sigma_s) = \partial \cK^\pm(s)$ (boundaries in $N^3 \times [0, \infty)$). In particular, the flows $\cM(\Sigma_s)$ are pairwise disjoint for distinct $s$, and for all $s_0, s_1, s_2 \in [-\varepsilon_0, \varepsilon_0]$,
 \begin{equation}\label{eq:foliation-inter}
-  \bigcap_{s \in (s_0, \varepsilon_0]} \cK^+(s) = \cK^+(s_0) \;\; (s_0 < \varepsilon_0), \qquad
-  \bigcap_{s \in [-\varepsilon_0, s_0)} \cK^-(s) = \cK^-(s_0) \;\; (s_0 > -\varepsilon_0), \qquad
-  \cK^+(s_1) \subset \{u > -s_2\} \subset \Int(\cK^+(s_2)) \;\; (s_1 < s_2).
+\begin{aligned}
+  \bigcap_{s \in (s_0, \varepsilon_0]} \cK^+(s) &= \cK^+(s_0) \;\; (s_0 < \varepsilon_0), \qquad
+  \bigcap_{s \in [-\varepsilon_0, s_0)} \cK^-(s) = \cK^-(s_0) \;\; (s_0 > -\varepsilon_0), \\
+  \cK^+(s_1) &\subset \{u > -s_2\} \subset \Int(\cK^+(s_2)) \;\; (s_1 < s_2).
+\end{aligned}
 \end{equation}
 For each $s \in [-\varepsilon_0, \varepsilon_0]$, let $\cB_s := \cB^+(\Sigma_s) = (\mu^s_t)_{t \ge 0}$ be the unit-regular $\bZ_2$-cyclic integral Brakke flow of Lemma~\ref{lem:cyclic-brakke} with $\supp(\cB_s) = \cM^+(\Sigma_s)$, and let $T_{\gen}(\Sigma_s) \in (0, \infty]$ be the first nongeneric time of Proposition~\ref{prop:Tgen}. When $T_{\gen}(\Sigma_s) < \infty$, by Proposition~\ref{prop:Tgen}(d) we call any point $X = (x, T_{\gen}(\Sigma_s)) \in \cM(\Sigma_s)_{T_{\gen}(\Sigma_s)}$ admitting a backward tangent flow of $\cB_s$ that is not a multiplicity-one plane, round sphere, or round cylinder a \emph{first nongeneric point} of $\cB_s$.
 
@@ -958,9 +965,12 @@ Now fix any $Y = (y, \tau_Y) \in \bR^3 \times \bR$ and any $r > 0$, and put $Y_i
 \]
 On the left-hand side, for any compactly supported cutoff $\chi_R \in C_c^\infty(\bR^3; [0, 1])$ with $\chi_R \equiv 1$ on $B_R(0)$, weak convergence $\tilde{\mu}^i_{\tau_Y - r^2} \rightharpoonup \tilde{\mu}_{\tau_Y - r^2}$ at the exact fixed slice $\tau_Y - r^2$ gives
 \[
+\begin{aligned}
   \int_{\bR^3} \chi_R(z)\, \Phi_Y(z, \tau_Y - r^2)\, d\tilde{\mu}_{\tau_Y - r^2}(z)
-  = \lim_{i \to \infty} \int_{\bR^3} \chi_R(z)\, \psi_{y_i}(\exp_{x_0}^g(\lambda_i z))\, \lambda_i^2 w_{Y_i}(\exp_{x_0}^g(\lambda_i z), t_0 + \lambda_i^2(\tau_Y - r^2))\, d\tilde{\mu}^i_{\tau_Y - r^2}(z)
-  \le \liminf_{i \to \infty} \Thhat^{\cB_{s_i}}_{Y_i}(\lambda_i^2 r^2);
+  &= \lim_{i \to \infty} \int_{\bR^3} \chi_R(z)\, \psi_{y_i}(\exp_{x_0}^g(\lambda_i z)) \\
+  &\qquad \lambda_i^2 w_{Y_i}(\exp_{x_0}^g(\lambda_i z), t_0 + \lambda_i^2(\tau_Y - r^2))\, d\tilde{\mu}^i_{\tau_Y - r^2}(z) \\
+  &\le \liminf_{i \to \infty} \Thhat^{\cB_{s_i}}_{Y_i}(\lambda_i^2 r^2);
+\end{aligned}
 \]
 letting $R \to \infty$ by monotone convergence gives $\Theta^{\Eucl}_{\widetilde{\cB}}(Y, r) \le \liminf_{i \to \infty} \Thhat^{\cB_{s_i}}_{Y_i}(\lambda_i^2 r^2)$. On the right-hand side, since $y_i \to x_0$ implies $\supp(\psi_{y_i}) \subset \overline{B}_g(x_0, \frac{3}{2} r_0)$ for all large $i$, uniform convergence of $\psi_{y_i} w_{Y_i}(\cdot, s_*) \to \psi_{x_0} w_{X_0}(\cdot, s_*)$ on the compact ball $\overline{B}_g(x_0, \frac{3}{2} r_0)$, weak convergence $\mu^{s_i}_{s_*} \rightharpoonup \mu^\infty_{s_*}$, $\cH^2_g(\Sigma_{s_i}) \to \cH^2_g(\Sigma_{s_0})$, and~\eqref{eq:mu-inf-le} give
 \[
