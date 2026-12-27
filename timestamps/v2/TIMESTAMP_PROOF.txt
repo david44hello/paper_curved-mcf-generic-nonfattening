@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-27 09:55:31 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 3542246c1a700f1d2f79e05dbb079a4d780091017c44592009449428f8054a51
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-27 09:55:25 UTC (signed by DigiCert, serial 0x5104B731FA05C3542792B97133ABB272; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-27 09:55 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981823 at 2026-12-27 10:32:24 UTC (block hash 0000000000000000000118a5067d856ecb43bfbf5966b7db3b89caf245adc934; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 3542246c1a700f1d2f79e05dbb079a4d780091017c44592009449428f8054a51) at 2026-12-27 09:55:25 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): curved_mcf_generic_nonfattening_v2.pdf.tsr certifies curved_mcf_generic_nonfattening_v2.pdf (SHA-256 3663500bdabbf5c8999e5c4ecd1f893c1f3fab5064466db227202abff91fa1df) at 2026-12-27 09:55:25 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 3542246c1a700f1d2f79e05dbb079a4d780091017c44592009449428f8054a51) — Pending Bitcoin confirmation — submitted 2026-12-27 09:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): curved_mcf_generic_nonfattening_v2.pdf.ots certifies curved_mcf_generic_nonfattening_v2.pdf (SHA-256 3663500bdabbf5c8999e5c4ecd1f893c1f3fab5064466db227202abff91fa1df) — Pending Bitcoin confirmation — submitted 2026-12-27 09:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 3542246c1a700f1d2f79e05dbb079a4d780091017c44592009449428f8054a51) — Confirmed in Bitcoin block #981823 at 2026-12-27 10:32:24 UTC (block 0000000000000000000118a5067d856ecb43bfbf5966b7db3b89caf245adc934).
+- OpenTimestamps (.ots): curved_mcf_generic_nonfattening_v2.pdf.ots certifies curved_mcf_generic_nonfattening_v2.pdf (SHA-256 3663500bdabbf5c8999e5c4ecd1f893c1f3fab5064466db227202abff91fa1df) — Confirmed in Bitcoin block #981823 at 2026-12-27 10:32:24 UTC (block 0000000000000000000118a5067d856ecb43bfbf5966b7db3b89caf245adc934).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
